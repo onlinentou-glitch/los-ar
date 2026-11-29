@@ -24,9 +24,11 @@ model-viewer{width:100%;height:62vh;min-height:360px;background:radial-gradient(
 .arbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--coral);color:#2a0d04;border:0;border-radius:999px;padding:12px 22px;font:700 17px "Noto Sans TC",sans-serif;min-height:48px}
 .foot{font-size:13px;color:var(--mute);padding:10px 16px 16px}
 .foot a{color:#ffb39f}
+.credit{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:6px max(3vw,16px);font-size:12.5px;color:var(--mute);background:#04141f;border-bottom:1px solid var(--line)}.credit b{color:#2a0d04;background:var(--coral);padding:1px 8px;border-radius:6px}
 </style>
 </head>
 <body>
+<div class="credit"><span>國立臺灣海洋大學 海洋法政學士學位學程</span><span>國際海洋法課程・授課教師 楊名豪 製作</span><span>版本 2026-11-29e</span><b>測試中，請勿任意公開</b></div>
 <header>
   <h1>透視海洋法：AR 檢視</h1>
   <p>點下方的「在桌面上擺放」，再把手機對準桌面或地板。iPhone 與 Android 皆可使用。</p>
@@ -40,9 +42,9 @@ model-viewer{width:100%;height:62vh;min-height:360px;background:radial-gradient(
 <section id="zones" class="mod"><div class="card"><h2>① 各海域法律地位：立體海域分層圖</h2><p>從陸地、內水、領海一路切到公海與「區域」，可同時看到上空、水體、海床與底土。</p>
   <model-viewer src="zones.glb" ios-src="zones.usdz" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="-25deg 70deg auto" alt="海域分層 3D 模型"><button slot="ar-button" class="arbtn">在桌面上擺放</button></model-viewer>
   <div class="foot">示意模型，距離與水深未依比例。條文說明請看 <a href="./#zones">互動網頁版</a>。</div></div></section>
-<section id="islands" class="mod"><div class="card"><h2>② 島礁制度：權益光圈</h2><p>島嶼可擁有領海、鄰接區、專屬經濟海域與大陸礁層（第121條第2項）。切換岩礁、低潮高地、人工島嶼請用互動網頁版。</p>
-  <model-viewer src="islands.glb?v=2" ios-src="islands.usdz?v=2" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="0deg 55deg auto" alt="島嶼與海域光圈 3D 模型"><button slot="ar-button" class="arbtn">在桌面上擺放</button></model-viewer>
-  <div class="foot">示意模型，光圈半徑未依比例。<a href="./#islands">互動網頁版</a>可比較四種地物。</div></div></section>
+<section id="islands" class="mod"><div class="card"><h2>② 島礁制度：可主張的海域</h2><p>島嶼可擁有領海、鄰接區、專屬經濟海域與大陸礁層（第121條第2項）。切換岩礁、低潮高地、人工島嶼請用互動網頁版。</p>
+  <model-viewer src="islands.glb?v=2" ios-src="islands.usdz?v=2" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="0deg 55deg auto" alt="島嶼與可主張海域 3D 模型"><button slot="ar-button" class="arbtn">在桌面上擺放</button></model-viewer>
+  <div class="foot">示意模型，海域範圍未依比例。<a href="./#islands">互動網頁版</a>可比較四種地物。</div></div></section>
 <section id="passage" class="mod"><div class="card"><h2>③ 無害通過：領海航行場景</h2><p>沿海國、基線、領海、鄰接區與船舶航線。13 個情境題與動畫請用互動網頁版。</p>
   <model-viewer src="passage.glb?v=2" ios-src="passage.usdz?v=2" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="35deg 60deg auto" alt="領海航行場景 3D 模型"><button slot="ar-button" class="arbtn">在桌面上擺放</button></model-viewer>
   <div class="foot"><a href="./#passage">互動網頁版</a>：先判斷是否無害，再看條文。</div></div></section>

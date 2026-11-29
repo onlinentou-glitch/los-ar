@@ -79,7 +79,23 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 .scbar,.ansbar{display:none!important}
 .stage-passage .scbar,.stage-passage .ansbar{display:flex!important}
 .stage-passage #hint,.stage-passage #arStatus{display:none}
-.ver{font-size:12px;color:var(--mute);margin-top:18px}
+.credit{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:6px max(3vw,16px);font-size:12.5px;color:var(--mute);background:#04141f;border-bottom:1px solid var(--line)}.credit b{color:#2a0d04;background:var(--coral);padding:1px 8px;border-radius:6px}
+.topbar{position:absolute;left:12px;right:12px;top:12px;display:none!important;gap:6px}
+.stage-zones #zBar{display:flex!important;flex-wrap:wrap}
+.stage-islands #iBar{display:flex!important;flex-direction:column}
+.topbar .segs{display:flex;flex-wrap:wrap;gap:6px}
+.topbar button{background:rgba(7,31,46,.9)}
+.tiderow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:rgba(7,31,46,.88);border:1px solid var(--line);border-radius:10px;padding:2px 12px;font-size:14px}
+.tiderow input[type=range]{flex:1;min-width:110px;width:auto}
+.tiderow label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.infocard{position:absolute;left:12px;right:12px;bottom:68px;background:rgba(7,31,46,.94);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-height:42%;overflow:auto;font-size:15px;display:none!important}
+.stage-zones .infocard:not([hidden]),.stage-islands .infocard:not([hidden]){display:block!important}
+.infocard h4{margin:0 0 2px;font-size:17px;padding-right:30px}.infocard .art{font-size:13px;color:var(--sand)}.infocard p{margin:4px 0}
+.infocard .x,#ansRes .x{position:absolute;right:6px;top:6px;min-height:36px;padding:2px 10px;background:transparent;border:0;font-size:20px}
+.stage-zones #hint,.stage-islands #hint{display:none}
+.topbar button[aria-pressed=true]{background:#e8f4f8;color:#06263a;border-color:#e8f4f8;font-weight:700}
+.stage-zones #arStatus,.stage-islands #arStatus{display:none}
+@media(max-width:600px){.infocard{max-height:34%;font-size:14px}}
 #xrui{display:none;position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:15px}
 #xrui span{background:rgba(7,31,46,.85);padding:8px 14px;border-radius:10px;display:inline-block;margin:4px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}#stage{min-height:62vh}}
@@ -94,8 +110,9 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 </script>
 </head>
 <body>
+<div class="credit"><span>國立臺灣海洋大學 海洋法政學士學位學程</span><span>國際海洋法課程・授課教師 楊名豪 製作</span><span>版本 2026-11-29e</span><b>測試中，請勿任意公開</b></div>
 <header>
-  <h1>透視海洋法<small>AR 互動教材｜《聯合國海洋法公約》三個互動模組：海域分層、島礁權益、無害通過</small></h1>
+  <h1>透視海洋法<small>AR 互動教材｜《聯合國海洋法公約》三個互動模組：海域分層、島礁制度、無害通過</small></h1>
   <nav aria-label="模組">
     <a href="#zones" data-m="zones">① 各海域法律地位</a>
     <a href="#islands" data-m="islands">② 島礁制度</a>
@@ -105,6 +122,9 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 <main>
   <section id="stage" aria-label="3D 模型">
     <div class="hint" id="hint">拖曳旋轉・雙指或滾輪縮放・點選區塊看說明</div>
+    <div class="topbar" id="zBar"><button data-l="all" aria-pressed="true">全部</button><button data-l="air" aria-pressed="false">空域</button><button data-l="water" aria-pressed="false">水體</button><button data-l="bed" aria-pressed="false">海床與底土</button></div>
+    <div class="topbar" id="iBar"><div class="segs" id="featSeg"></div><div class="tiderow"><label for="tide">潮位 <b id="tideTxt"></b></label><input id="tide" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="潮位"><label id="tsRow"><input type="checkbox" id="inTS">位於本土領海內</label></div></div>
+    <div class="infocard" id="infoCard" hidden></div>
     <div class="scbar" id="scBar" hidden><button id="scPrev" aria-label="上一個情境">◀</button><select id="scSel" aria-label="選擇情境"></select><button id="scNext" aria-label="下一個情境">▶</button><button id="scReplay" aria-label="重播">重播</button></div>
     <div class="ansbar" id="ansBar" hidden><div id="ansRes" hidden></div><div class="ans3"><button data-a="innocent">無害</button><button data-a="not">非無害</button><button data-a="disputed">有爭議</button></div></div>
     <div class="tools">
@@ -115,7 +135,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
       <span id="arStatus">正在載入模型…</span>
     </div>
   </section>
-  <aside><div id="panel" aria-live="polite"></div><p class="ver">版本 2026-11-29d</p></aside>
+  <aside id="panel" aria-live="polite"></aside>
 </main>
 <div id="xrui"><span id="xrmsg">移動手機找到平面，點一下畫面擺放模型</span><br><button id="xrExit">結束 AR</button></div>
 
@@ -287,24 +307,20 @@ let feature='island',tide=.5,inTS=false,selected=null;
 function setView(r){const [p,t]=r.userData.view,T=new THREE.Vector3(...t),k=Math.max(1,1.3/camera.aspect);camera.position.copy(new THREE.Vector3(...p).sub(T).multiplyScalar(k).add(T));controls.target.copy(T);controls.update()}
 
 /* ---------- panels ---------- */
-function card(k){const z=ZINFO[k];if(!z)return '';return `<div class="card"><h4>${z[0]}</h4><div class="art">${z[1]}</div><p>${z[2]}</p></div>`}
+function cardBody(k){const z=ZINFO[k];if(!z)return '';return `<h4>${z[0]}</h4><div class="art">${z[1]}</div><p>${z[2]}</p>`}
+function card(k){return `<div class="card">${cardBody(k)}</div>`}
+function showInfo(html){const c=$('#infoCard');c.innerHTML=`<button class="x" aria-label="關閉說明">×</button>${html}`;c.hidden=false;c.scrollTop=0;c.querySelector('.x').onclick=()=>c.hidden=true}
 function panelZones(){
-  panel.innerHTML=`<h2>各海域法律地位</h2><p class="lead">從基線出發，越往外海，沿海國的權力越少、各國的自由越多。點選模型或下方圖例查看條文。</p>
-  <div class="seg" id="layerSeg">${[['all','全部'],['air','空域'],['water','水體'],['bed','海床與底土']].map(([k,t],i)=>`<button data-l="${k}" aria-pressed="${i===0}">${t}</button>`).join('')}</div>
-  <div id="info">${card('ts')}</div>
+  panel.innerHTML=`<h2>各海域法律地位</h2><p class="lead">從基線出發，越往外海，沿海國的權力越少、各國的自由越多。點選模型上的區塊，說明會顯示在模型下方；也可以點下方圖例。畫面上方的按鈕可以只看空域、水體或海床。</p>
   <ul class="legend">${ZLEG.map(([k,t,w])=>`<li><button data-k="${k}"><span class="sw" style="background:#${ZCOL[k].toString(16).padStart(6,'0')}"></span>${t}<span class="w">${w}</span></button></li>`).join('')}</ul>
   <details><summary>想一想</summary><p>1. 同一點的海面、海床與上空，法律地位一定相同嗎？試比較專屬經濟海域與大陸礁層（第78條）。</p><p>2. 為什麼領海上空是「領空」，專屬經濟海域上空卻不是？</p><p>3. 大陸礁層延伸到350浬時，上方水域屬於哪一種海域？</p></details>
   <p class="note">示意模型：距離與水深未依比例。浬數皆自基線起算。</p>`;
-  panel.querySelectorAll('#layerSeg button').forEach(b=>b.onclick=()=>{panel.querySelectorAll('#layerSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const L=roots.zones.userData.layers,l=b.dataset.l;L.air.visible=l==='all'||l==='air';L.water.visible=l==='all'||l==='water';L.bed.visible=l==='all'||l==='bed'});
-  panel.querySelectorAll('.legend button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  panel.querySelectorAll('.legend button').forEach(b=>b.onclick=()=>{pick(b.dataset.k);if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'start'})});
+  showInfo('<h4>點選模型上的任一區塊</h4><p>這裡會顯示它的法律地位與條文。</p>');
 }
 function panelIslands(){
-  panel.innerHTML=`<h2>島礁制度與權益光圈</h2><p class="lead">切換地物類型，看它能產生哪些海域。光圈越多，代表沿海國的權益越大。</p>
-  <div class="seg" id="featSeg">${Object.entries(FEAT).map(([k,f])=>`<button data-f="${k}" aria-pressed="${k===feature}">${f.name}</button>`).join('')}</div>
-  <label class="row" for="tide" style="display:block">潮位：<b id="tideTxt"></b><input id="tide" type="range" min="0" max="1" step="0.01" value="${tide}"></label>
-  <label class="row" id="tsRow"><input type="checkbox" id="inTS" ${inTS?'checked':''}> 位於大陸本土的領海範圍內</label>
-  <div id="finfo"></div>
-  <h3>權益對照</h3>
+  panel.innerHTML=`<h2>島礁制度：可主張的海域</h2><p class="lead">用畫面上方的按鈕切換地物類型，看它能主張哪些海域。可主張的海域越多，沿海國的權利範圍越大。</p>
+  <h3>可主張海域對照</h3>
   <table><thead><tr><th>地物</th><th>領海</th><th>鄰接區</th><th>EEZ</th><th>大陸礁層</th></tr></thead><tbody>
   <tr><td>島嶼</td><td class="y">有</td><td class="y">有</td><td class="y">有</td><td class="y">有</td></tr>
   <tr><td>岩礁</td><td class="y">有</td><td class="y">有</td><td class="n">無</td><td class="n">無</td></tr>
@@ -312,10 +328,7 @@ function panelIslands(){
   <tr><td>人工島嶼</td><td class="n">無</td><td class="n">無</td><td class="n">無</td><td class="n">無</td></tr></tbody></table>
   <p class="note">低潮高地「視位置」：位於領海內時可作為基線，使領海向外推；它本身不產生海域。</p>
   <details><summary>延伸討論</summary><p>2016年南海仲裁案仲裁庭對第121條第3項提出解釋：應依地物的自然狀態判斷，考量其客觀上能否維持穩定的人類社群，或不依賴外部資源的經濟活動。我國政府不接受該仲裁判斷。</p><p>沖之鳥礁：日本主張其為島嶼並據以主張專屬經濟海域；我國等則認為其屬岩礁。請你以第121條的文字與上述標準，試著提出自己的論證。</p></details>
-  <p class="note">示意模型：光圈半徑與地物大小未依比例。</p>`;
-  panel.querySelectorAll('#featSeg button').forEach(b=>b.onclick=()=>{feature=b.dataset.f;panel.querySelectorAll('#featSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyFeature()});
-  $('#tide').oninput=e=>{tide=+e.target.value;applyFeature()};
-  $('#inTS').onchange=e=>{inTS=e.target.checked;applyFeature()};
+  <p class="note">示意模型：海域範圍與地物大小未依比例。</p>`;
   applyFeature();
 }
 function applyFeature(){
@@ -324,12 +337,13 @@ function applyFeature(){
   U.ml.visible=feature==='lte'&&inTS;
   U.water.position.y=-.35+tide*.8;
   const tt=$('#tideTxt');if(tt)tt.textContent=tide<.35?'低潮':tide>.65?'高潮':'中潮';
-  const row=$('#tsRow');if(row)row.style.display=feature==='lte'?'flex':'none';
+  const row=$('#tsRow');if(row)row.style.display=feature==='lte'?'':'none';
   let rings=f.rings,extra='';
   if(feature==='lte'){const sub=tide>.55;extra=`<p><b>${sub?'目前高潮：地物沒入水中。':'目前低潮：地物露出水面。'}</b>${inTS?'它位於本土領海內，低潮線可作為基線，領海因此向外延伸（藍色圓）。':'它位於領海以外，沒有自己的領海。'}</p>`;rings=inTS?['ts']:[]}
   if(feature==='rock')extra='<p><b>注意：</b>失去的是專屬經濟海域與大陸礁層，不是全部海域。</p>';
   Object.entries(U.R).forEach(([k,o])=>o.userData.target=rings.includes(k)?1:.001);
-  const fi=$('#finfo');if(fi)fi.innerHTML=`<div class="card"><h4>${f.name}</h4><div class="art">${f.art}</div><p>${f.txt}</p>${extra}</div>`;
+  document.querySelectorAll('#featSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===feature));$('#tide').value=tide;$('#inTS').checked=inTS;
+  showInfo(`<h4>${f.name}</h4><div class="art">${f.art}</div><p>${f.txt}</p>${extra}`);
 }
 function panelPassage(){
   panel.innerHTML=`<h2>無害通過：領海航行模擬</h2><p class="lead">用畫面上方的選單切換 13 個情境。看船駛過領海時，請先判斷它的通過是否合乎無害通過規定，按畫面下方的按鈕作答，再看條文說明。</p>
@@ -389,13 +403,12 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
   const hit=ray.intersectObject(roots[active],true).find(h=>h.object.userData.key&&vis(h.object));
   if(!hit)return;const k=hit.object.userData.key;
   if(active==='zones')pick(k);
-  if(active==='islands'&&k.startsWith('f_')){feature=k.slice(2);panelIslands()}
+  if(active==='islands'&&k.startsWith('f_')){feature=k.slice(2);applyFeature()}
 });
 function pick(k){
-  const info=$('#info');if(info)info.innerHTML=card(k);
+  showInfo(cardBody(k));
   if(selected)selected.forEach(m=>m.material.emissive.setHex(0));
   selected=[];roots.zones.traverse(n=>{if(n.isMesh&&n.userData.key===k){n.material.emissive.setHex(0x553322);selected.push(n)}});
-  if(innerWidth<900&&info)info.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 /* ---------- routing ---------- */
@@ -403,9 +416,14 @@ const PANELS={zones:panelZones,islands:panelIslands,passage:panelPassage};
 function route(){const h=location.hash.slice(1);active=PANELS[h]?h:'zones';
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.m===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   Object.entries(roots).forEach(([k,r])=>r.visible=k===active);setView(roots[active]);selected=null;PANELS[active]();
-  const ps=active==='passage';$('#scBar').hidden=!ps;$('#ansBar').hidden=!ps;stage.classList.toggle('stage-passage',ps);
+  const ps=active==='passage';$('#scBar').hidden=!ps;$('#ansBar').hidden=!ps;['zones','islands','passage'].forEach(m=>stage.classList.toggle('stage-'+m,m===active));
   $('#hint').textContent=active==='passage'?'拖曳旋轉・縮放觀察船舶動態':'拖曳旋轉・雙指或滾輪縮放・點選區塊看說明';
 }
+document.querySelectorAll('#zBar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#zBar button').forEach(x=>x.setAttribute('aria-pressed',x===b));const L=roots.zones.userData.layers,l=b.dataset.l;L.air.visible=l==='all'||l==='air';L.water.visible=l==='all'||l==='water';L.bed.visible=l==='all'||l==='bed'});
+$('#featSeg').innerHTML=Object.entries(FEAT).map(([k,f])=>`<button data-f="${k}">${f.name}</button>`).join('');
+document.querySelectorAll('#featSeg button').forEach(b=>b.onclick=()=>{feature=b.dataset.f;applyFeature()});
+$('#tide').oninput=e=>{tide=+e.target.value;applyFeature()};
+$('#inTS').onchange=e=>{inTS=e.target.checked;applyFeature()};
 $('#scSel').innerHTML=SC.map((s,i)=>`<option value="${i}">${i+1}. ${s.name}</option>`).join('');
 const goSc=i=>{curSc=SC[(i+SC.length)%SC.length];play()};
 $('#scSel').onchange=e=>goSc(+e.target.value);
