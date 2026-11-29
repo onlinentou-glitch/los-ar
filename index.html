@@ -289,7 +289,7 @@ function panelZones(){
   <div class="seg" id="layerSeg">${[['all','全部'],['air','空域'],['water','水體'],['bed','海床與底土']].map(([k,t],i)=>`<button data-l="${k}" aria-pressed="${i===0}">${t}</button>`).join('')}</div>
   <div id="info">${card('ts')}</div>
   <ul class="legend">${ZLEG.map(([k,t,w])=>`<li><button data-k="${k}"><span class="sw" style="background:#${ZCOL[k].toString(16).padStart(6,'0')}"></span>${t}<span class="w">${w}</span></button></li>`).join('')}</ul>
-  <details><summary>課堂提問</summary><p>1. 同一點的海面、海床與上空，法律地位一定相同嗎？試比較專屬經濟海域與大陸礁層（第78條）。</p><p>2. 為什麼領海上空是「領空」，專屬經濟海域上空卻不是？</p><p>3. 大陸礁層延伸到350浬時，上方水域屬於哪一種海域？</p></details>
+  <details><summary>想一想</summary><p>1. 同一點的海面、海床與上空，法律地位一定相同嗎？試比較專屬經濟海域與大陸礁層（第78條）。</p><p>2. 為什麼領海上空是「領空」，專屬經濟海域上空卻不是？</p><p>3. 大陸礁層延伸到350浬時，上方水域屬於哪一種海域？</p></details>
   <p class="note">示意模型：距離與水深未依比例。浬數皆自基線起算。</p>`;
   panel.querySelectorAll('#layerSeg button').forEach(b=>b.onclick=()=>{panel.querySelectorAll('#layerSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const L=roots.zones.userData.layers,l=b.dataset.l;L.air.visible=l==='all'||l==='air';L.water.visible=l==='all'||l==='water';L.bed.visible=l==='all'||l==='bed'});
   panel.querySelectorAll('.legend button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
@@ -307,7 +307,7 @@ function panelIslands(){
   <tr><td>低潮高地</td><td class="m">視位置</td><td class="m">視位置</td><td class="n">無</td><td class="n">無</td></tr>
   <tr><td>人工島嶼</td><td class="n">無</td><td class="n">無</td><td class="n">無</td><td class="n">無</td></tr></tbody></table>
   <p class="note">低潮高地「視位置」：位於領海內時可作為基線，使領海向外推；它本身不產生海域。</p>
-  <details><summary>延伸討論</summary><p>2016年南海仲裁案仲裁庭對第121條第3項提出解釋：應依地物的自然狀態判斷，考量其客觀上能否維持穩定的人類社群，或不依賴外部資源的經濟活動。我國政府不接受該仲裁判斷。</p><p>沖之鳥礁：日本主張其為島嶼並據以主張專屬經濟海域；我國等則認為其屬岩礁。請同學以第121條的文字與上述標準，各自提出論證。</p></details>
+  <details><summary>延伸討論</summary><p>2016年南海仲裁案仲裁庭對第121條第3項提出解釋：應依地物的自然狀態判斷，考量其客觀上能否維持穩定的人類社群，或不依賴外部資源的經濟活動。我國政府不接受該仲裁判斷。</p><p>沖之鳥礁：日本主張其為島嶼並據以主張專屬經濟海域；我國等則認為其屬岩礁。請你以第121條的文字與上述標準，試著提出自己的論證。</p></details>
   <p class="note">示意模型：光圈半徑與地物大小未依比例。</p>`;
   panel.querySelectorAll('#featSeg button').forEach(b=>b.onclick=()=>{feature=b.dataset.f;panel.querySelectorAll('#featSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyFeature()});
   $('#tide').oninput=e=>{tide=+e.target.value;applyFeature()};
@@ -328,7 +328,7 @@ function applyFeature(){
   const fi=$('#finfo');if(fi)fi.innerHTML=`<div class="card"><h4>${f.name}</h4><div class="art">${f.art}</div><p>${f.txt}</p>${extra}</div>`;
 }
 function panelPassage(){
-  panel.innerHTML=`<h2>無害通過：領海航行模擬</h2><p class="lead">用畫面上方的選單切換 13 個情境，船駛過領海時，直接按畫面下方的按鈕作答。</p>
+  panel.innerHTML=`<h2>無害通過：領海航行模擬</h2><p class="lead">用畫面上方的選單切換 13 個情境。看船駛過領海時，請先判斷它的通過是否合乎無害通過規定，按畫面下方的按鈕作答，再看條文說明。</p>
   <p class="score" id="score"></p>
   <div id="result"></div>
   <details><summary>沿海國可以做什麼？</summary><p>制定有關航行安全、保護電纜管線、養護生物資源、防止污染、海關財政移民衛生等法律（第21條）；指定海道與分道通航制，油輪、核動力船舶可被要求走指定海道（第22條）。</p><p>為保護國家安全（包括武器演習），可在特定區域暫時停止無害通過，但須正式公布、不得歧視（第25條第3項）。</p><p>義務：不得妨礙無害通過、應公布已知的航行危險（第24條）；不得僅因通過而收費（第26條）。</p></details>`;
