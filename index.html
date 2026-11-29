@@ -64,6 +64,18 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 .verdict{display:inline-block;font-weight:900;padding:2px 10px;border-radius:999px;margin-bottom:6px}
 .v-innocent{background:var(--ok);color:#03281a}.v-not{background:var(--bad);color:#3a0404}.v-disputed{background:var(--mid);color:#3a2a00}
 .score{font-size:14px;color:var(--mute)}
+.scbar{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:6px;align-items:center}
+.scbar select{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:rgba(7,31,46,.9);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.scbar button{background:rgba(7,31,46,.9);padding:8px 12px;flex:none}
+.ansbar{position:absolute;left:12px;right:12px;bottom:68px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ansbar>*{pointer-events:auto}
+.ans3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ans3 button{background:rgba(7,31,46,.9);font-weight:700}
+.ans3 button[aria-pressed=true]{background:#e8f4f8;color:#06263a;border-color:#e8f4f8}
+#ansRes{background:rgba(7,31,46,.94);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-height:38vh;overflow:auto;font-size:15px;position:relative}
+#ansRes p{margin:4px 0}#ansRes .art{font-size:13px;color:var(--sand)}
+#ansRes .x{position:absolute;right:6px;top:6px;min-height:36px;padding:2px 10px;background:transparent;border:0;font-size:20px}
+.stage-passage #hint,.stage-passage #arStatus{display:none}
 #xrui{display:none;position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:15px}
 #xrui span{background:rgba(7,31,46,.85);padding:8px 14px;border-radius:10px;display:inline-block;margin:4px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}#stage{min-height:62vh}}
@@ -89,6 +101,8 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 <main>
   <section id="stage" aria-label="3D 模型">
     <div class="hint" id="hint">拖曳旋轉・雙指或滾輪縮放・點選區塊看說明</div>
+    <div class="scbar" id="scBar" hidden><button id="scPrev" aria-label="上一個情境">◀</button><select id="scSel" aria-label="選擇情境"></select><button id="scNext" aria-label="下一個情境">▶</button><button id="scReplay" aria-label="重播">重播</button></div>
+    <div class="ansbar" id="ansBar" hidden><div id="ansRes" hidden></div><div class="ans3"><button data-a="innocent">無害</button><button data-a="not">非無害</button><button data-a="disputed">有爭議</button></div></div>
     <div class="tools">
       <button id="resetView">重設視角</button>
       <button id="arBtn" class="primary" hidden>AR 擺放到桌面</button>
@@ -314,26 +328,25 @@ function applyFeature(){
   const fi=$('#finfo');if(fi)fi.innerHTML=`<div class="card"><h4>${f.name}</h4><div class="art">${f.art}</div><p>${f.txt}</p>${extra}</div>`;
 }
 function panelPassage(){
-  panel.innerHTML=`<h2>無害通過：領海航行模擬</h2><p class="lead">選一個情境，看船舶穿越領海。先讓學生判斷，再揭曉答案與條文。</p>
-  <div class="grid2" id="scGrid">${SC.map((s,i)=>`<button data-i="${i}" aria-pressed="${s===curSc}">${i+1}. ${s.name}</button>`).join('')}</div>
-  <div class="seg"><button class="primary" id="play">播放情境</button></div>
-  <div class="card" id="quiz"><h4>你的判斷？</h4><div class="seg"><button data-a="innocent">無害通過</button><button data-a="not">非無害通過</button><button data-a="disputed">有爭議</button></div><p class="score" id="score"></p></div>
+  panel.innerHTML=`<h2>無害通過：領海航行模擬</h2><p class="lead">用畫面上方的選單切換 13 個情境，船駛過領海時，直接按畫面下方的按鈕作答。</p>
+  <p class="score" id="score"></p>
   <div id="result"></div>
   <details><summary>沿海國可以做什麼？</summary><p>制定有關航行安全、保護電纜管線、養護生物資源、防止污染、海關財政移民衛生等法律（第21條）；指定海道與分道通航制，油輪、核動力船舶可被要求走指定海道（第22條）。</p><p>為保護國家安全（包括武器演習），可在特定區域暫時停止無害通過，但須正式公布、不得歧視（第25條第3項）。</p><p>義務：不得妨礙無害通過、應公布已知的航行危險（第24條）；不得僅因通過而收費（第26條）。</p></details>`;
-  panel.querySelectorAll('#scGrid button').forEach(b=>b.onclick=()=>{curSc=SC[+b.dataset.i];panel.querySelectorAll('#scGrid button').forEach(x=>x.setAttribute('aria-pressed',x===b));play()});
-  $('#play').onclick=play;
-  panel.querySelectorAll('#quiz button').forEach(b=>b.onclick=()=>reveal(b.dataset.a));
   updScore();play();
 }
 const VT={innocent:'無害通過',not:'非無害通過',disputed:'有爭議'};
 function updScore(){const s=$('#score');if(s)s.textContent=score.n?`本次答對 ${score.ok} / ${score.n} 題`:'可在播放中或播放後作答。'}
 function reveal(a){
   const s=curSc;if(!answered){answered=true;score.n++;if(a===s.v)score.ok++;updScore()}
-  $('#result').innerHTML=`<div class="card"><span class="verdict v-${s.v}">${VT[s.v]}</span>${a===s.v?' 答對了':' 再想想'}<div class="art">${s.art}</div><p>${s.ex}</p><p><b>沿海國的回應：</b>${s.re}</p></div>`;
+  const body=`<span class="verdict v-${s.v}">${VT[s.v]}</span>${a===s.v?' 答對了':' 再想想'}<div class="art">${s.art}</div><p>${s.ex}</p><p><b>沿海國的回應：</b>${s.re}</p>`;
+  $('#result').innerHTML=`<div class="card">${body}</div>`;
+  const o=$('#ansRes');o.innerHTML=`<button class="x" aria-label="關閉">×</button>${body}`;o.hidden=false;o.scrollTop=0;o.querySelector('.x').onclick=()=>o.hidden=true;
+  document.querySelectorAll('.ans3 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
 }
 function play(){
   const P=roots.passage,fx=P.userData.fx;fx.clear();if(ship)P.remove(ship);
   ship=makeShip(curSc.ship);P.add(ship);answered=false;const r=$('#result');if(r)r.innerHTML='';
+  $('#ansRes').hidden=true;document.querySelectorAll('.ans3 button').forEach(b=>b.setAttribute('aria-pressed','false'));$('#scSel').value=SC.indexOf(curSc);
   sim={t:0,ev:0,started:false,done:false};placeShip(0);
 }
 function placeShip(t){const p=CURVE.getPointAt(Math.min(t,1)),d=CURVE.getTangentAt(Math.min(t,1));ship.position.copy(p);ship.rotation.y=Math.atan2(-d.z,d.x)}
@@ -386,8 +399,14 @@ const PANELS={zones:panelZones,islands:panelIslands,passage:panelPassage};
 function route(){const h=location.hash.slice(1);active=PANELS[h]?h:'zones';
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.m===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   Object.entries(roots).forEach(([k,r])=>r.visible=k===active);setView(roots[active]);selected=null;PANELS[active]();
+  const ps=active==='passage';$('#scBar').hidden=!ps;$('#ansBar').hidden=!ps;stage.classList.toggle('stage-passage',ps);
   $('#hint').textContent=active==='passage'?'拖曳旋轉・縮放觀察船舶動態':'拖曳旋轉・雙指或滾輪縮放・點選區塊看說明';
 }
+$('#scSel').innerHTML=SC.map((s,i)=>`<option value="${i}">${i+1}. ${s.name}</option>`).join('');
+const goSc=i=>{curSc=SC[(i+SC.length)%SC.length];play()};
+$('#scSel').onchange=e=>goSc(+e.target.value);
+$('#scPrev').onclick=()=>goSc(SC.indexOf(curSc)-1);$('#scNext').onclick=()=>goSc(SC.indexOf(curSc)+1);$('#scReplay').onclick=play;
+document.querySelectorAll('.ans3 button').forEach(b=>b.onclick=()=>reveal(b.dataset.a));
 addEventListener('hashchange',route);
 $('#resetView').onclick=()=>setView(roots[active]);
 
