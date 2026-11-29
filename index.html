@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>海洋法 AR 教具</title>
+<title>透視海洋法：AR 互動教材</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 </head>
 <body>
 <header>
-  <h1>海洋法 AR 教具<small>《聯合國海洋法公約》三個互動模組：海域分層、島礁權益、無害通過</small></h1>
+  <h1>透視海洋法<small>AR 互動教材｜《聯合國海洋法公約》三個互動模組：海域分層、島礁權益、無害通過</small></h1>
   <nav aria-label="模組">
     <a href="#zones" data-m="zones">① 各海域法律地位</a>
     <a href="#islands" data-m="islands">② 島礁制度</a>
@@ -406,7 +406,7 @@ async function exportRoot(k){
   }finally{parent.add(r);hidden.forEach(o=>{if(!(k==='islands'))o.visible=false});if(k==='islands')applyFeature();
     r.position.copy(saved.p);r.scale.copy(saved.s);r.visible=saved.v;labels.forEach((l,i)=>l.quaternion.copy(lq[i]))}
 }
-const README=`海洋法 AR 教具：模型包
+const README=`透視海洋法：AR 互動教材　模型包
 ================================
 zones   = ① 各海域法律地位（立體海域分層圖）
 islands = ② 島礁制度（目前選定的地物）
