@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Law of the Sea in Depth: AR View</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#071f2e;--panel:#0b2a3d;--line:#1c4862;--ink:#eaf4f8;--mute:#a3c1cf;--coral:#ff7a59}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Sans TC",system-ui,sans-serif}
+header{padding:20px 18px 8px;max-width:900px;margin:auto}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:900}
+p{margin:4px 0;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#e8f4f8;color:#06263a;font-weight:700}
+section{max-width:900px;margin:14px auto;padding:0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h2{font-size:20px;margin:0;padding:14px 16px 0}
+.card p{padding:0 16px}
+model-viewer{width:100%;height:62vh;min-height:360px;background:radial-gradient(120% 90% at 40% 30%,#11405b,#071f2e 70%)}
+.arbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--coral);color:#2a0d04;border:0;border-radius:999px;padding:12px 22px;font:700 17px "Noto Sans","Noto Sans TC",sans-serif;min-height:48px}
+.foot{font-size:13px;color:var(--mute);padding:10px 16px 16px}
+.foot a{color:#ffb39f}
+.credit{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:6px max(3vw,16px);font-size:12.5px;color:var(--mute);background:#04141f;border-bottom:1px solid var(--line)}.credit a{color:#ffb39f}
+</style>
+</head>
+<body>
+<div class="credit"><span>National Taiwan Ocean University, Bachelor Degree Program in Ocean Law and Policy</span><span>International Law of the Sea course · Created by Ming-Hao Yang (instructor)</span><span>Version 2026-12-14</span><a href="../ar.html" lang="zh-Hant">中文版</a><span style="flex-basis:100%">The instructor designed the teaching structure, selected the scenarios and wrote the core content. Anthropic Claude assisted with programming, 3D modelling and some text editing. The instructor is responsible for the content.</span></div>
+<header>
+  <h1>Law of the Sea in Depth: AR View</h1>
+  <p>Tap "Place on a table" below, then point your phone at a table or the floor. Works on iPhone and Android.</p>
+  <nav id="nav">
+    <a href="#zones" data-m="zones">① Legal Status of Maritime Zones</a>
+    <a href="#islands" data-m="islands">② Islands, Rocks and Other Features</a>
+    <a href="#passage" data-m="passage">③ Innocent Passage</a>
+    <a href="./">Interactive web version</a>
+  </nav>
+</header>
+<section id="zones" class="mod"><div class="card"><h2>① Legal Status of Maritime Zones: Layered 3D Model</h2><p>A cross-section from land through internal waters and the territorial sea out to the high seas and the Area, showing the airspace, water column, seabed and subsoil together.</p>
+  <model-viewer src="zones.glb" ios-src="zones.usdz" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="-25deg 70deg auto" alt="3D model of layered maritime zones"><button slot="ar-button" class="arbtn">Place on a table</button></model-viewer>
+  <div class="foot">Schematic model: distances and depths are not to scale. For the articles, see the <a href="./#zones">interactive web version</a>.</div></div></section>
+<section id="islands" class="mod"><div class="card"><h2>② Islands and Rocks: Which Zones Can They Generate?</h2><p>An island can have a territorial sea, contiguous zone, EEZ and continental shelf (Art. 121(2)). To switch to a rock, a low-tide elevation or an artificial island, use the interactive web version.</p>
+  <model-viewer src="islands.glb" ios-src="islands.usdz" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="0deg 55deg auto" alt="3D model of an island and its maritime zones"><button slot="ar-button" class="arbtn">Place on a table</button></model-viewer>
+  <div class="foot">Schematic model: zone breadths are not to scale. The <a href="./#islands">interactive web version</a> compares four kinds of feature.</div></div></section>
+<section id="passage" class="mod"><div class="card"><h2>③ Innocent Passage: Territorial Sea Scene</h2><p>The coastal State, baseline, territorial sea, contiguous zone and a ship's route. For the 13 scenarios and animations, use the interactive web version.</p>
+  <model-viewer src="passage.glb" ios-src="passage.usdz" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="35deg 60deg auto" alt="3D model of a territorial sea navigation scene"><button slot="ar-button" class="arbtn">Place on a table</button></model-viewer>
+  <div class="foot"><a href="./#passage">Interactive web version</a>: decide whether the passage is innocent first, then read the articles.</div></div></section>
+<script>
+{
+  const mods=[...document.querySelectorAll('.mod')],links=[...document.querySelectorAll('#nav a[data-m]')];
+  function show(){const h=location.hash.slice(1),one=mods.some(m=>m.id===h);
+    mods.forEach(m=>m.hidden=one&&m.id!==h);links.forEach(a=>a.classList.toggle('on',a.dataset.m===h))}
+  addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}
+</script>
+</body>
+</html>

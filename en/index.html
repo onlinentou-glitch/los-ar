@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Law of the Sea in Depth: AR Interactive Materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071f2e;--panel:#0b2a3d;--line:#1c4862;--ink:#eaf4f8;--mute:#a3c1cf;--coral:#ff7a59;--sand:#e9c98b;--ok:#5fd3a3;--bad:#ff7b7b;--mid:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+header{padding:18px max(3vw,16px) 0;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0;font-weight:900;letter-spacing:.02em}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:6px;letter-spacing:0}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:var(--mute);text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:0;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--panel);border-color:var(--line)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);border-top:1px solid var(--line);background:var(--panel);min-height:calc(100vh - 90px)}
+#stage{position:relative;min-height:520px;background:radial-gradient(120% 90% at 40% 30%,#11405b 0%,#071f2e 70%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tools{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.tools>*{pointer-events:auto}
+.hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--mute);background:rgba(7,31,46,.7);padding:4px 10px;border-radius:8px;pointer-events:none}
+button{font:inherit;color:var(--ink);background:#123a52;border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{background:#17496a}
+button.primary{background:var(--coral);border-color:var(--coral);color:#2a0d04;font-weight:700}
+button.primary:hover{background:#ff9172}
+button[aria-pressed=true]{background:#e8f4f8;color:#06263a;border-color:#e8f4f8;font-weight:700}
+#arStatus{font-size:13px;color:var(--mute);background:rgba(7,31,46,.75);padding:6px 10px;border-radius:8px;max-width:420px}
+aside{padding:22px clamp(16px,2.4vw,30px) 40px;border-left:1px solid var(--line);overflow:auto;max-height:calc(100vh - 90px)}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+h3{font-size:17px;margin:22px 0 8px}
+.lead{color:var(--mute);margin:0 0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.card{background:#0f3550;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h4{margin:0 0 4px;font-size:18px}
+.card .art{font-size:13px;color:var(--sand);margin-bottom:6px}
+.card p{margin:6px 0}
+.legend{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.legend button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:transparent;border-color:transparent;padding:6px 8px;min-height:40px}
+.legend button:hover{background:#123a52}
+.sw{width:18px;height:18px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.3)}
+.legend .w{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500}
+.y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}.m{color:var(--mid);font-weight:700}
+label.row{display:flex;gap:10px;align-items:center;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--coral);height:32px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--coral)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.grid2 button{text-align:left;font-size:14px;padding:8px 10px}
+.verdict{display:inline-block;font-weight:900;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.v-innocent{background:var(--ok);color:#03281a}.v-not{background:var(--bad);color:#3a0404}.v-disputed{background:var(--mid);color:#3a2a00}
+.score{font-size:14px;color:var(--mute)}
+.scbar{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:6px;align-items:center}
+.scbar select{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:rgba(7,31,46,.9);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.scbar button{background:rgba(7,31,46,.9);padding:8px 12px;flex:none}
+.ansbar{position:absolute;left:12px;right:12px;bottom:68px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ansbar>*{pointer-events:auto}
+.ans3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ans3 button{background:rgba(7,31,46,.9);font-weight:700}
+.ans3 button[aria-pressed=true]{background:#e8f4f8;color:#06263a;border-color:#e8f4f8}
+#ansRes{background:rgba(7,31,46,.94);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-height:38vh;overflow:auto;font-size:15px;position:relative}
+#ansRes p{margin:4px 0}#ansRes .art{font-size:13px;color:var(--sand)}
+#ansRes .x{position:absolute;right:6px;top:6px;min-height:36px;padding:2px 10px;background:transparent;border:0;font-size:20px}
+.scbar,.ansbar{display:none!important}
+.stage-passage .scbar,.stage-passage .ansbar{display:flex!important}
+.stage-passage #hint,.stage-passage #arStatus{display:none}
+.credit{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:6px max(3vw,16px);font-size:12.5px;color:var(--mute);background:#04141f;border-bottom:1px solid var(--line)}.credit b{color:#2a0d04;background:var(--coral);padding:1px 8px;border-radius:6px}
+.topbar{position:absolute;left:12px;right:12px;top:12px;display:none!important;gap:6px}
+.stage-zones #zBar{display:flex!important;flex-wrap:wrap}
+.stage-islands #iBar{display:flex!important;flex-direction:column}
+.topbar .segs{display:flex;flex-wrap:wrap;gap:6px}
+.topbar button{background:rgba(7,31,46,.9)}
+.tiderow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:rgba(7,31,46,.88);border:1px solid var(--line);border-radius:10px;padding:2px 12px;font-size:14px}
+.tiderow input[type=range]{flex:1;min-width:110px;width:auto}
+.tiderow label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.infocard{position:absolute;left:12px;right:12px;bottom:68px;background:rgba(7,31,46,.94);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-height:42%;overflow:auto;font-size:15px;display:none!important}
+.stage-zones .infocard:not([hidden]),.stage-islands .infocard:not([hidden]){display:block!important}
+.infocard h4{margin:0 0 2px;font-size:17px;padding-right:30px}.infocard .art{font-size:13px;color:var(--sand)}.infocard p{margin:4px 0}
+.infocard .x,#ansRes .x{position:absolute;right:6px;top:6px;min-height:36px;padding:2px 10px;background:transparent;border:0;font-size:20px}
+.stage-zones #hint,.stage-islands #hint{display:none}
+.topbar button[aria-pressed=true]{background:#e8f4f8;color:#06263a;border-color:#e8f4f8;font-weight:700}
+.stage-zones #arStatus,.stage-islands #arStatus{display:none}
+@media(max-width:600px){.infocard{max-height:34%;font-size:14px}}
+#xrui{display:none;position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:15px}
+#xrui span{background:rgba(7,31,46,.85);padding:8px 14px;border-radius:10px;display:inline-block;margin:4px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}#stage{min-height:62vh}}
+@media(max-width:600px){nav a{padding:8px 11px;font-size:15px}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+ "fflate":"https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"}}
+</script>
+</head>
+<body>
+<div class="credit"><span>National Taiwan Ocean University, Bachelor Degree Program in Ocean Law and Policy</span><span>International Law of the Sea course · Created by Ming-Hao Yang (instructor)</span><span>Version 2026-12-14</span><a href="../" lang="zh-Hant" style="color:#ffb39f">中文版</a><span style="flex-basis:100%">The instructor designed the teaching structure, selected the scenarios and wrote the core content. Anthropic Claude assisted with programming, 3D modelling and some text editing. The instructor is responsible for the content.</span></div>
+<header>
+  <h1>Law of the Sea in Depth<small>AR interactive materials | Three interactive modules on UNCLOS: maritime zones, islands and rocks, innocent passage</small></h1>
+  <nav aria-label="Modules">
+    <a href="#zones" data-m="zones">① Legal Status of Maritime Zones</a>
+    <a href="#islands" data-m="islands">② Islands, Rocks and Other Features</a>
+    <a href="#passage" data-m="passage">③ Innocent Passage</a>
+  </nav>
+</header>
+<main>
+  <section id="stage" aria-label="3D model">
+    <div class="hint" id="hint">Drag to rotate · Pinch or scroll to zoom · Tap a zone for details</div>
+    <div class="topbar" id="zBar"><button data-l="all" aria-pressed="true">All</button><button data-l="air" aria-pressed="false">Airspace</button><button data-l="water" aria-pressed="false">Water column</button><button data-l="bed" aria-pressed="false">Seabed and subsoil</button></div>
+    <div class="topbar" id="iBar"><div class="segs" id="featSeg"></div><div class="tiderow"><label for="tide">Tide <b id="tideTxt"></b></label><input id="tide" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Tide"><label id="tsRow"><input type="checkbox" id="inTS">Within the mainland’s territorial sea</label></div></div>
+    <div class="infocard" id="infoCard" hidden></div>
+    <div class="scbar" id="scBar" hidden><button id="scPrev" aria-label="Previous scenario">◀</button><select id="scSel" aria-label="Choose a scenario"></select><button id="scNext" aria-label="Next scenario">▶</button><button id="scReplay" aria-label="Replay">Replay</button></div>
+    <div class="ansbar" id="ansBar" hidden><div id="ansRes" hidden></div><div class="ans3"><button data-a="innocent">Innocent</button><button data-a="not">Not innocent</button><button data-a="disputed">Disputed</button></div></div>
+    <div class="tools">
+      <button id="resetView">Reset view</button>
+      <button id="arBtn" class="primary" hidden>Place in AR</button>
+      <button id="dlBtn" hidden>Download AR model pack</button>
+      <a id="arLink" href="ar.html" style="display:none;color:#ffb39f;background:rgba(7,31,46,.75);padding:10px 14px;border-radius:10px;min-height:44px;align-items:center">Mobile AR view →</a>
+      <span id="arStatus">Loading model…</span>
+    </div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="xrui"><span id="xrmsg">Move your phone to find a flat surface, then tap to place the model</span><br><button id="xrExit">Exit AR</button></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {USDZExporter} from 'three/addons/exporters/USDZExporter.js';
+import {zipSync,strToU8} from 'fflate';
+{
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),panel=$('#panel');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.xr.enabled=true;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.01,400);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.62;
+scene.add(new THREE.HemisphereLight(0xe6f6ff,0x2b3a44,1.5));
+const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(12,22,14);scene.add(sun);
+let fitted=0;function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(roots[active]&&fitted++<2)setView(roots[active])}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+
+/* ---------- helpers ---------- */
+const mat=(c,o=1,x={})=>new THREE.MeshStandardMaterial({color:c,transparent:o<1,opacity:o,roughness:.75,metalness:0,depthWrite:o>=1,...x});
+function box(x0,x1,y0,y1,z0,z1,m){const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);me.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return me}
+function cyl(r0,r1,h,m,seg=32){return new THREE.Mesh(new THREE.CylinderGeometry(r0,r1,h,seg),m)}
+const flat=(geo,m,y)=>{const me=new THREE.Mesh(geo,m);me.rotation.x=-Math.PI/2;me.position.y=y;return me};
+let LS=1;const labels=[];const FONT='"Noto Sans","Noto Sans TC",sans-serif';
+function drawLabel(lb){
+  const {text,fg,bg}=lb.userData;const fs=64,c=lb.userData.canvas,ctx=c.getContext('2d');
+  ctx.font=`700 ${fs}px ${FONT}`;const w=Math.ceil(ctx.measureText(text).width)+56;
+  c.width=w;c.height=fs+40;ctx.font=`700 ${fs}px ${FONT}`;
+  ctx.fillStyle=bg;const r=26;ctx.beginPath();ctx.roundRect(0,0,w,c.height,r);ctx.fill();
+  ctx.fillStyle=fg;ctx.textBaseline='middle';ctx.fillText(text,28,c.height/2+3);
+  lb.material.map.needsUpdate=true;
+  const h=lb.userData.size;lb.geometry.dispose();lb.geometry=new THREE.PlaneGeometry(h*w/c.height,h);
+}
+function label(text,size=.5,fg='#ffffff',bg='rgba(7,31,46,0.82)'){
+  const c=document.createElement('canvas');const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.MeshStandardMaterial({color:0x000000,map:t,emissiveMap:t,emissive:0xffffff,transparent:true,depthWrite:false,roughness:1});
+  const lb=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);lb.renderOrder=20;
+  lb.userData={isLabel:true,text,fg,bg,size:size*LS,canvas:c};drawLabel(lb);labels.push(lb);return lb;
+}
+const at=(o,x,y,z)=>(o.position.set(x,y,z),o);
+function keyed(o,k){o.traverse(n=>{if(n.isMesh&&!n.userData.isLabel)n.userData.key=k});return o}
+
+/* ---------- module 1: zones ---------- */
+const ZINFO={
+ land:['Land territory','The land dominates the sea','Maritime entitlements derive from land territory (North Sea Continental Shelf cases, 1969). No land, no maritime claim.'],
+ baseline:['Baseline','Arts 5, 7, 47','The normal baseline is the low-water line along the coast (Art. 5). Straight baselines may be drawn where the coastline is deeply indented or fringed with islands (Art. 7). Archipelagic States may draw archipelagic baselines (Art. 47). The breadth of every maritime zone is measured from the baseline.'],
+ internal:['Internal waters','Art. 8','Waters on the landward side of the baseline, such as ports, river mouths and bays. The coastal State has full sovereignty, as on land, and foreign ships generally have no right of innocent passage. Exception: waters enclosed only after straight baselines were drawn under Art. 7 retain a right of innocent passage (Art. 8(2)).'],
+ ts:['Territorial sea','Arts 2, 3, 17','Up to 12 nautical miles (nm) from the baseline. Coastal State sovereignty extends to the water column, the airspace above and the seabed and subsoil, subject to the right of innocent passage of foreign ships (Art. 17).'],
+ cz:['Contiguous zone','Art. 33','Up to 24 nm from the baseline. The coastal State may exercise the control necessary to prevent and punish infringements of its customs, fiscal, immigration or sanitary laws within its territory or territorial sea. This is functional control, not sovereignty.'],
+ eez:['Exclusive economic zone','Arts 55–58','Up to 200 nm from the baseline. The coastal State has sovereign rights over natural resources and jurisdiction over artificial islands and installations, marine scientific research and protection of the marine environment (Art. 56). Other States keep the freedoms of navigation, overflight and the laying of submarine cables and pipelines (Art. 58).'],
+ hs:['High seas','Arts 86, 87, 92','All parts of the sea not included in the internal waters, territorial sea, archipelagic waters or EEZ of any State. All States enjoy freedoms of navigation, overflight, laying cables and pipelines, constructing artificial islands, fishing and scientific research (Art. 87). Ships are generally subject to the exclusive jurisdiction of the flag State (Art. 92).'],
+ air_sov:['National airspace','Art. 2(2)','Sovereignty extends to the airspace over the territorial sea. There is innocent passage at sea but not in the air: foreign aircraft need permission to enter national airspace (see also the Chicago Convention on International Civil Aviation).'],
+ air_int:['International airspace','Arts 58, 87','Above the contiguous zone, the EEZ and the high seas, all States enjoy freedom of overflight. An air defence identification zone (ADIZ) is a unilateral State practice, not a maritime zone established by UNCLOS.'],
+ seabed_ts:['Seabed and subsoil of the territorial sea','Art. 2(2)','Under coastal State sovereignty, like the water column above.'],
+ cs:['Continental shelf (within 200 nm)','Arts 76, 77, 78','The coastal State exercises sovereign rights over the continental shelf for exploring and exploiting its natural resources. These rights do not depend on occupation or on any express proclamation (Art. 77(3)). They do not affect the legal status of the superjacent waters or the airspace above (Art. 78).'],
+ ecs:['Extended continental shelf (beyond 200 nm)','Art. 76(4)–(8), Art. 82','Where the outer edge of the continental margin extends beyond 200 nm, the outer limit may not exceed 350 nm from the baseline or 100 nm from the 2,500-metre isobath. The coastal State must submit information to the Commission on the Limits of the Continental Shelf (CLCS). Exploiting non-living resources beyond 200 nm requires payments or contributions in kind under Art. 82. The waters above are high seas.'],
+ area:['The Area','Arts 1, 135, 136, 137','The seabed, ocean floor and subsoil beyond the limits of national jurisdiction. The Area and its resources are the "common heritage of mankind" (Art. 136), administered on behalf of mankind by the International Seabed Authority (ISA). The legal status of the superjacent waters and airspace is unaffected: they remain high seas (Art. 135).']
+};
+const ZCOL={internal:0x1f9e89,ts:0x2f7fc0,cz:0x4f9bd6,eez:0x76b6e3,hs:0xb4dcf0,seabed_ts:0xa87a42,cs:0xc99b5a,ecs:0xdcb87e,area:0x6e5c4b,air_sov:0xff7a59,air_int:0xffffff,land:0xd9b77a,baseline:0xff7a59};
+const ZLEG=[['internal','Internal waters','Landward of baseline'],['ts','Territorial sea (TS)','12 nm'],['cz','Contiguous zone (CZ)','24 nm'],['eez','Exclusive economic zone (EEZ)','200 nm'],['hs','High seas','Beyond 200 nm'],['air_sov','National airspace','Above the territorial sea'],['air_int','International airspace','Beyond national airspace'],['seabed_ts','Seabed and subsoil of the territorial sea','12 nm'],['cs','Continental shelf','200 nm'],['ecs','Extended continental shelf','≤350 nm'],['area','The Area','Beyond national jurisdiction']];
+function buildZones(){
+  const g=new THREE.Group(),L={air:new THREE.Group(),water:new THREE.Group(),bed:new THREE.Group(),misc:new THREE.Group()};
+  Object.values(L).forEach(x=>g.add(x));const Z0=-4,Z1=4,F=Z1+.7;
+  L.misc.add(keyed(box(-10,-2,-6,1.2,Z0,Z1,mat(ZCOL.land)),'land'),keyed(box(-10,-2,1.2,1.38,Z0,Z1,mat(0x6f9b5a)),'land'));
+  [['internal',-2,0,-1.2],['ts',0,4,-1.2],['cz',4,6.5,-1.2],['eez',6.5,16,-1.2],['hs',16,20,-2.5],['hs',20,26,-5]]
+    .forEach(([k,a,b,d])=>L.water.add(keyed(box(a,b,d,0,Z0,Z1,mat(ZCOL[k],.55)),k)));
+  [['seabed_ts',-2,4,-1.2],['cs',4,16,-1.2],['ecs',16,20,-2.5],['area',20,26,-5]]
+    .forEach(([k,a,b,d])=>L.bed.add(keyed(box(a,b,-6,d,Z0,Z1,mat(ZCOL[k])),k)));
+  L.air.add(keyed(box(-10,-2,1.42,4.6,Z0,Z1,mat(ZCOL.air_sov,.16)),'air_sov'),keyed(box(-2,4,.03,4.6,Z0,Z1,mat(ZCOL.air_sov,.16)),'air_sov'),keyed(box(4,26,.03,4.6,Z0,Z1,mat(ZCOL.air_int,.08)),'air_int'));
+  L.misc.add(keyed(box(-.06,.06,-1.2,.1,Z0-.05,Z1+.05,mat(ZCOL.baseline)),'baseline'));
+  [[4,'12 nm'],[6.5,'24 nm'],[16,'200 nm'],[20,'Outer edge of margin']].forEach(([x,t])=>{L.misc.add(box(x-.03,x+.03,0,5.2,Z1-.03,Z1+.03,mat(0xffffff,.7)),at(label(t,.42,'#ffd9cc'),x,5.55,Z1))});
+  L.misc.add(at(label('Baseline',.42,'#ffb39f'),0,1.05,F),at(label('Coastal State',.55),-6,2.1,0));
+  L.water.add(at(label('Internal waters',.3),-1,.45,F),at(label('TS',.5),2,.5,F),at(label('CZ',.5),5.25,.5,F),at(label('EEZ',.55),11.25,.55,F),at(label('High seas',.55),21,.55,F));
+  L.air.add(at(label('National airspace',.55,'#ffc2b0'),-3,3.8,0),at(label('International airspace',.55),15,3.8,0));
+  L.bed.add(at(label('TS seabed',.42),1,-3.6,F),at(label('Continental shelf',.5),10,-3.6,F),at(label('Extended shelf',.42),18,-4.3,F),at(label('The Area',.5),23,-5.55,F));
+  g.userData.layers=L;g.userData.view=[[3,12,34],[8,-1,0]];return g;
+}
+
+/* ---------- module 2: islands ---------- */
+const FEAT={
+ island:{name:'Island',art:'Art. 121(1), (2)',rings:['ts','cz','eez','cs'],txt:'A naturally formed area of land, surrounded by water, which is above water at high tide. Like land territory, it can have a territorial sea, contiguous zone, EEZ and continental shelf.'},
+ rock:{name:'Rock',art:'Art. 121(3)',rings:['ts','cz'],txt:'Rocks which cannot sustain human habitation or economic life of their own shall have no EEZ or continental shelf. A rock is still a kind of island, so it keeps a 12 nm territorial sea and a 24 nm contiguous zone.'},
+ lte:{name:'Low-tide elevation',art:'Art. 13',rings:[],txt:'A naturally formed area of land surrounded by and above water at low tide but submerged at high tide. It has no territorial sea of its own. If it lies wholly or partly within the territorial sea of the mainland or an island, its low-water line may be used as the baseline (Art. 13(1)). If it lies wholly beyond the territorial sea, it has no territorial sea of its own (Art. 13(2)).'},
+ art:{name:'Artificial island',art:'Art. 60(5), (8)',rings:[],txt:'Artificial islands, installations and structures do not possess the status of islands. They have no territorial sea of their own and do not affect the delimitation of the territorial sea, EEZ or continental shelf (Art. 60(8)). The coastal State may establish reasonable safety zones around them, normally not exceeding 500 metres (Art. 60(5)).'}
+};
+function buildIslands(){
+  const g=new THREE.Group(),R={},F={};
+  g.add(flat(new THREE.CircleGeometry(13,72),mat(0x0f3a55),-1.6));
+  const water=flat(new THREE.CircleGeometry(13,72),mat(0x2f86b8,.42),.2);g.add(water);
+  const ring=(k,geo,col,o,y,lab,lx)=>{const grp=new THREE.Group();grp.add(keyed(flat(geo,mat(col,o,{side:THREE.DoubleSide}),y),k));grp.add(at(label(lab,.45),0,y+.45,lx));grp.scale.set(.001,1,.001);g.add(grp);R[k]=grp};
+  ring('cs',new THREE.CircleGeometry(11,72),0xc99b5a,1,-1.55,'Continental shelf',9.2);
+  ring('eez',new THREE.RingGeometry(5,11,72),0x76b6e3,.42,.52,'EEZ 200 nm',8);
+  ring('cz',new THREE.RingGeometry(3,5,72),0x4f9bd6,.5,.54,'CZ 24 nm',4);
+  ring('ts',new THREE.CircleGeometry(3,72),0x2f7fc0,.55,.56,'TS 12 nm',2.2);
+  // features
+  const isl=new THREE.Group();isl.add(at(cyl(1.6,2.1,3.2,mat(0xd9b77a)),0,0,0),at(cyl(1.6,1.6,.16,mat(0x6f9b5a)),0,1.68,0));
+  [[-.6,.3],[.5,-.4],[.2,.7]].forEach(([x,z])=>isl.add(at(new THREE.Mesh(new THREE.ConeGeometry(.28,.9,10),mat(0x3f7a45)),x,2.2,z)));
+  isl.add(box(-.2,.35,1.76,2.1,-.9,-.5,mat(0xf1efe8)),box(.6,1.05,1.76,2.05,.2,.6,mat(0xf1efe8)));
+  isl.add(at(label('Island',.55),0,3.2,0));F.island=keyed(isl,'f_island');
+  const rk=new THREE.Group();const rm=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,0),mat(0x6b6f73,1,{flatShading:true}));rm.scale.set(1,1.6,.9);rm.position.y=-.5;
+  rk.add(at(cyl(.9,1.3,1.2,mat(0x5a5e62)),0,-1,0),rm,at(label('Rock',.55),0,1.7,0));F.rock=keyed(rk,'f_rock');
+  const lt=new THREE.Group();lt.add(at(cyl(1.1,1.6,1.75,mat(0x8a7a5e)),0,-.73,0),at(label('Low-tide elevation',.55),0,1.3,0));F.lte=keyed(lt,'f_lte');
+  const ai=new THREE.Group();[[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]].forEach(([x,z])=>ai.add(at(cyl(.09,.09,2.4,mat(0x9aa3a8)),x,-.4,z)));
+  ai.add(box(-1.1,1.1,.75,.95,-1.1,1.1,mat(0xc7ccd0)),at(cyl(.4,.4,.04,mat(0xff7a59)),.4,.98,.4),box(-.9,-.5,.95,1.9,-.9,-.5,mat(0xe9c98b)));
+  ai.add(keyed(flat(new THREE.RingGeometry(1.2,2,48),mat(0xff7a59,.35,{side:THREE.DoubleSide}),.5),'f_art'));
+  ai.add(at(label('Artificial island',.5),0,2.4,0),at(label('500 m safety zone (enlarged)',.32,'#ffd9cc'),0,.85,2.4));F.art=keyed(ai,'f_art');
+  Object.values(F).forEach(f=>{f.visible=false;g.add(f)});
+  const ml=new THREE.Group();ml.add(box(-12.5,-2.6,-1.6,1.1,-6,6,mat(0xd9b77a)),box(-12.5,-2.6,1.1,1.25,-6,6,mat(0x6f9b5a)),box(-2.6,.4,.5,.56,-6,6,mat(0x2f7fc0,.55)));
+  ml.add(at(label('Mainland',.5),-7,2,0),at(label('Mainland TS',.4),-1.1,1,-4.6));ml.visible=false;g.add(keyed(ml,'mainland'));
+  g.userData={R,F,water,ml,view:[[0,19,24],[0,-.5,1]]};return g;
+}
+
+/* ---------- module 3: passage ---------- */
+const SC=[
+ {id:'pass',ship:'merchant',name:'Container ship in continuous, expeditious passage',v:'innocent',art:'Arts 17, 18',ex:'Ships of all States enjoy the right of innocent passage through the territorial sea (Art. 17). Passage must be continuous and expeditious (Art. 18(2)). This ship is simply transiting and engages in none of the activities listed in Art. 19.',re:'The coastal State shall not hamper innocent passage (Art. 24) and may not levy charges merely for passage (Art. 26).'},
+ {id:'anchor',ship:'merchant',name:'Engine failure, temporary anchoring',v:'innocent',art:'Art. 18(2)',ex:'Stopping and anchoring are generally not "passage", but they are included if incidental to ordinary navigation or rendered necessary by force majeure or distress.',re:'The coastal State should allow it and may assist if needed. Once the fault is fixed, the ship should continue its passage.'},
+ {id:'rescue',ship:'merchant',name:'Stopping to rescue people overboard',v:'innocent',art:'Art. 18(2)',ex:'Stopping and anchoring to render assistance to persons, ships or aircraft in danger or distress is expressly included in passage.',re:'The coastal State should not treat the passage as non-innocent because the ship stopped.'},
+ {id:'net',ship:'fishing',name:'Foreign fishing vessel setting nets on the way',v:'not',art:'Art. 19(2)(i)',ex:'Any fishing activities make passage no longer innocent.',re:'The coastal State may take the necessary steps in its territorial sea to prevent non-innocent passage (Art. 25(1)) and may adopt laws to prevent infringement of fisheries laws under Art. 21(1)(e).'},
+ {id:'sonar',ship:'research',name:'Research vessel surveying the seabed',v:'not',art:'Art. 19(2)(j), Art. 245',ex:'Carrying out research or survey activities makes passage no longer innocent. Marine scientific research in the territorial sea requires the express consent of the coastal State and compliance with its conditions (Art. 245).',re:'The coastal State may require the survey to stop and the ship to leave. It may also adopt related laws under Art. 21(1)(g).'},
+ {id:'oil',ship:'tanker',name:'Tanker deliberately discharging oil',v:'not',art:'Art. 19(2)(h), Art. 220',ex:'Any act of wilful and serious pollution contrary to the Convention makes passage no longer innocent. Accidental or minor discharges do not automatically fall under this provision.',re:'Where there are clear grounds for believing the ship violated pollution laws during passage, the coastal State may undertake physical inspection and, where the evidence warrants, institute proceedings, including detention of the vessel (Art. 220(2)).'},
+ {id:'unload',ship:'merchant',name:'Merchant ship unloading contraband by small boat',v:'not',art:'Art. 19(2)(g)',ex:'Loading or unloading any commodity, currency or person contrary to the customs, fiscal, immigration or sanitary laws of the coastal State makes passage no longer innocent.',re:'The coastal State may prevent and punish it, and may exercise criminal jurisdiction on board in the cases listed in Art. 27.'},
+ {id:'loiter',ship:'merchant',name:'Merchant ship loitering in the territorial sea',v:'not',art:'Art. 18(2), Art. 19(2)(l)',ex:'Loitering is not "continuous and expeditious", so it is not passage at all. It may also be "any other activity not having a direct bearing on passage".',re:'The coastal State may require the ship to resume passage or leave the territorial sea.'},
+ {id:'warpass',ship:'warship',name:'Foreign warship in simple passage',v:'disputed',art:'Arts 17, 30, 31, 32',ex:'Art. 17 refers to "ships of all States", and Arts 29 to 32 deal specifically with warships, so most commentators consider that warships enjoy innocent passage. Some States, however, require prior authorization or notification. For example, Art. 7 of Taiwan’s Law on the Territorial Sea and the Contiguous Zone requires foreign military or government vessels to give prior notice before passing through the territorial sea.',re:'If a warship does not comply with coastal State laws and disregards a request for compliance, the coastal State may require it to leave the territorial sea immediately (Art. 30). Warships enjoy immunity (Art. 32), and the flag State bears international responsibility for any damage (Art. 31).'},
+ {id:'guns',ship:'warship',name:'Warship conducting weapons exercises in the territorial sea',v:'not',art:'Art. 19(2)(b)',ex:'Any exercise or practice with weapons of any kind makes passage no longer innocent.',re:'The coastal State may require it to leave the territorial sea immediately (Art. 30) and take the necessary steps under Art. 25.'},
+ {id:'spy',ship:'warship',name:'Warship collecting defence information along the coast',v:'not',art:'Art. 19(2)(c)',ex:'Any act aimed at collecting information to the prejudice of the defence or security of the coastal State makes passage no longer innocent.',re:'The coastal State may require it to leave the territorial sea immediately (Art. 30).'},
+ {id:'submerge',ship:'submarine',name:'Submarine passing submerged',v:'not',art:'Art. 20',ex:'In the territorial sea, submarines and other underwater vehicles must navigate on the surface and show their flag. Submerged transit does not meet the conditions of innocent passage.',re:'The coastal State may require it to surface or leave the territorial sea (Art. 30).'},
+ {id:'aircraft',ship:'carrier',name:'Aircraft carrier launching and landing aircraft in the territorial sea',v:'not',art:'Art. 19(2)(e)',ex:'The launching, landing or taking on board of any aircraft makes passage no longer innocent.',re:'The coastal State may require it to leave the territorial sea immediately (Art. 30).'}
+];
+const STOP=new Set(['anchor','rescue','net','sonar','unload','loiter','guns','spy','aircraft']);
+const ELAB={anchor:'Anchoring',rescue:'Rescue',net:'Fishing',sonar:'Surveying',unload:'Smuggling',loiter:'Loitering',guns:'Weapons drill',spy:'Intelligence',aircraft:'Flight operations',oil:'Oil discharge',submerge:'Submerged'};
+function makeShip(type){
+  const s=new THREE.Group();const S={merchant:[3,.8,0x2f4858],fishing:[1.6,.6,0x3d7a5a],research:[2.2,.7,0xf0f0ee],warship:[3,.7,0x8a949c],submarine:[3,.55,0x22272b],tanker:[3.6,.9,0x9c2f2f],carrier:[4.4,1.1,0x7d868d]}[type];
+  const [len,b,col]=S;
+  if(type==='submarine'){const h=new THREE.Mesh(new THREE.CapsuleGeometry(.28,len-.6,6,16),mat(col));h.rotation.z=Math.PI/2;h.position.y=.15;s.add(h,box(-.1,.4,.3,.85,-.1,.1,mat(col)))}
+  else{s.add(box(-len/2,len/2,-.1,.4,-b/2,b/2,mat(col)),box(len/2-.05,len/2+.35,-.1,.4,-b/4,b/4,mat(col)))}
+  const w=mat(0xf4f4f0);
+  if(type==='merchant'){[0xd9534f,0x5bc0de,0xf0ad4e,0x5cb85c].forEach((c,i)=>s.add(box(-.6+i*.55,-.15+i*.55,.4,.75,-b/2+.08,b/2-.08,mat(c))));s.add(box(-1.45,-.95,.4,1.05,-b/2+.05,b/2-.05,w))}
+  if(type==='fishing'){s.add(box(-.5,.1,.4,.85,-.22,.22,w),at(cyl(.03,.03,1.1,w,8),.45,.95,0))}
+  if(type==='research'){s.add(box(-.3,.6,.4,.95,-.28,.28,w),box(-1.05,-1,.4,1.1,-.3,-.25,mat(0xff7a59)),box(-1.05,-1,.4,1.1,.25,.3,mat(0xff7a59)),box(-1.05,-1,1.05,1.1,-.3,.3,mat(0xff7a59)))}
+  if(type==='warship'){s.add(box(-.7,.4,.4,1.05,-.28,.28,mat(0x9aa4ab)),at(cyl(.2,.2,.2,mat(0x6f787e)),1,.5,0),box(1.1,1.6,.52,.6,-.03,.03,mat(0x5e666b)),at(cyl(.03,.03,.8,mat(0x5e666b),8),-.2,1.4,0))}
+  if(type==='tanker'){s.add(box(-1.75,-1.15,.4,1.1,-b/2+.05,b/2-.05,w),box(-1,1.6,.42,.5,-.05,.05,mat(0xe9c98b)))}
+  if(type==='carrier'){s.add(box(-len/2,len/2,.4,.55,-.75,.75,mat(0x6a7278)),box(-.4,.4,.55,1.15,.45,.7,mat(0x9aa4ab)),box(-1.6,1.6,.56,.57,-.03,.03,mat(0xffffff)))}
+  return s;
+}
+const CURVE=new THREE.CatmullRomCurve3([[13,-13],[3,-9.5],[-6.6,-4.5],[-7,0],[-6.6,4.5],[3,9.5],[13,13]].map(([x,z])=>new THREE.Vector3(x,0,z)));
+function buildPassage(){
+  const g=new THREE.Group();
+  g.add(keyed(box(-17,-10,-1.5,1,-14,14,mat(0xd9b77a)),'p_coast'),keyed(box(-17,-10,1,1.15,-14,14,mat(0x6f9b5a)),'p_coast'));
+  g.add(box(-10,14,-1.5,-.6,-14,14,mat(0x0f3a55)));
+  g.add(keyed(box(-10,-4,-.6,0,-14,14,mat(0x2f7fc0,.75)),'p_ts'),keyed(box(-4,-1,-.6,0,-14,14,mat(0x4f9bd6,.6)),'p_cz'),keyed(box(-1,14,-.6,0,-14,14,mat(0x76b6e3,.45)),'p_eez'));
+  g.add(box(-10.06,-9.94,-.6,.08,-14,14,mat(0xff7a59)));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(CURVE,120,.05,6,false),mat(0xffffff,.55)));
+  g.add(at(label('Coastal State',.6),-13.5,2,0),at(label('Baseline',.45,'#ffb39f'),-10,.9,-12.4),at(label('TS 12 nm',.5),-7,.7,-12.4),at(label('CZ',.45),-2.5,.7,-12.4),at(label('EEZ',.5),6.5,.7,-12.4));
+  const fx=new THREE.Group();g.add(fx);
+  g.userData={fx,view:[[10,16,21],[-3,0,0]]};return g;
+}
+
+/* ---------- state ---------- */
+let roots={},active='zones',ship=null,sim=null,score={ok:0,n:0},answered=false,curSc=SC[0];
+let feature='island',tide=.5,inTS=false,selected=null;
+function setView(r){const [p,t]=r.userData.view,T=new THREE.Vector3(...t),k=Math.max(1,1.3/camera.aspect);camera.position.copy(new THREE.Vector3(...p).sub(T).multiplyScalar(k).add(T));controls.target.copy(T);controls.update()}
+
+/* ---------- panels ---------- */
+function cardBody(k){const z=ZINFO[k];if(!z)return '';return `<h4>${z[0]}</h4><div class="art">${z[1]}</div><p>${z[2]}</p>`}
+function card(k){return `<div class="card">${cardBody(k)}</div>`}
+function showInfo(html){const c=$('#infoCard');c.innerHTML=`<button class="x" aria-label="Close details">×</button>${html}`;c.hidden=false;c.scrollTop=0;c.querySelector('.x').onclick=()=>c.hidden=true}
+function panelZones(){
+  panel.innerHTML=`<h2>Legal Status of Maritime Zones</h2><p class="lead">Moving seaward from the baseline, the coastal State’s powers shrink and the freedoms of all States grow. Tap a zone on the model to show its details below the model, or tap the legend below. The buttons above the model show only the airspace, the water column or the seabed.</p>
+  <ul class="legend">${ZLEG.map(([k,t,w])=>`<li><button data-k="${k}"><span class="sw" style="background:#${ZCOL[k].toString(16).padStart(6,'0')}"></span>${t}<span class="w">${w}</span></button></li>`).join('')}</ul>
+  <details><summary>Think about it</summary><p>1. Does the same spot always have the same legal status at the surface, on the seabed and in the air? Compare the EEZ and the continental shelf (Art. 78).</p><p>2. Why is the airspace over the territorial sea national airspace, while the airspace over the EEZ is not?</p><p>3. Where the continental shelf extends to 350 nm, what kind of maritime zone are the waters above it?</p></details>
+  <p class="note">Schematic model: distances and depths are not to scale. All distances are measured from the baseline.</p>`;
+  panel.querySelectorAll('.legend button').forEach(b=>b.onclick=()=>{pick(b.dataset.k);if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'start'})});
+  showInfo('<h4>Tap any zone on the model</h4><p>Its legal status and the relevant articles will appear here.</p>');
+}
+function panelIslands(){
+  panel.innerHTML=`<h2>Islands and Rocks: Which Zones Can They Generate?</h2><p class="lead">Use the buttons above the model to switch between feature types and see which maritime zones each can generate. The more zones a feature generates, the wider the coastal State’s rights.</p>
+  <h3>Maritime zones by feature</h3>
+  <table><thead><tr><th>Feature</th><th>Territorial sea</th><th>Contiguous zone</th><th>EEZ</th><th>Continental shelf</th></tr></thead><tbody>
+  <tr><td>Island</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+  <tr><td>Rock</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>Low-tide elevation</td><td class="m">Depends</td><td class="m">Depends</td><td class="n">No</td><td class="n">No</td></tr>
+  <tr><td>Artificial island</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr></tbody></table>
+  <p class="note">"Depends" for low-tide elevations: within the territorial sea, a low-tide elevation can serve as a baseline and push the territorial sea outward. It generates no zone of its own.</p>
+  <details><summary>Further discussion</summary><p>In the 2016 South China Sea Arbitration, the tribunal interpreted Art. 121(3): a feature is assessed in its natural condition, asking whether it can objectively sustain a stable human community or economic activity not dependent on outside resources. The government of Taiwan (ROC) does not accept the award.</p><p>Okinotorishima: Japan claims it is an island and claims an EEZ around it; Taiwan and others regard it as a rock. Using the text of Art. 121 and the criteria above, try to build your own argument.</p></details>
+  <p class="note">Schematic model: zone breadths and feature sizes are not to scale.</p>`;
+  applyFeature();
+}
+function applyFeature(){
+  const U=roots.islands.userData,f=FEAT[feature];
+  Object.entries(U.F).forEach(([k,o])=>o.visible=k===feature);
+  U.ml.visible=feature==='lte'&&inTS;
+  U.water.position.y=-.35+tide*.8;
+  const tt=$('#tideTxt');if(tt)tt.textContent=tide<.35?'Low tide':tide>.65?'High tide':'Mid tide';
+  const row=$('#tsRow');if(row)row.style.display=feature==='lte'?'':'none';
+  let rings=f.rings,extra='';
+  if(feature==='lte'){const sub=tide>.55;extra=`<p><b>${sub?'High tide: the feature is submerged.':'Low tide: the feature is above water.'}</b>${inTS?'It lies within the mainland’s territorial sea, so its low-water line can serve as a baseline and the territorial sea extends outward (blue circle).':'It lies beyond the territorial sea and has no territorial sea of its own.'}</p>`;rings=inTS?['ts']:[]}
+  if(feature==='rock')extra='<p><b>Note:</b>What a rock loses is the EEZ and continental shelf, not all maritime zones.</p>';
+  Object.entries(U.R).forEach(([k,o])=>o.userData.target=rings.includes(k)?1:.001);
+  document.querySelectorAll('#featSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===feature));$('#tide').value=tide;$('#inTS').checked=inTS;
+  showInfo(`<h4>${f.name}</h4><div class="art">${f.art}</div><p>${f.txt}</p>${extra}`);
+}
+function panelPassage(){
+  panel.innerHTML=`<h2>Innocent Passage: Territorial Sea Scenarios</h2><p class="lead">Use the menu above the model to switch between 13 scenarios. As each ship crosses the territorial sea, first decide whether its passage is innocent, answer with the buttons below the model, then read the explanation.</p>
+  <p class="score" id="score"></p>
+  <div id="result"></div>
+  <details><summary>What can the coastal State do?</summary><p>Adopt laws on safety of navigation, protection of cables and pipelines, conservation of living resources, prevention of pollution, and customs, fiscal, immigration or sanitary matters (Art. 21). Designate sea lanes and traffic separation schemes; tankers and nuclear-powered ships may be required to use designated sea lanes (Art. 22).</p><p>Temporarily suspend innocent passage in specified areas where essential for the protection of its security, including weapons exercises, provided the suspension is duly published and non-discriminatory (Art. 25(3)).</p><p>Duties: not to hamper innocent passage and to publicize known dangers to navigation (Art. 24); not to levy charges merely for passage (Art. 26).</p></details>`;
+  updScore();play();
+}
+const VT={innocent:'Innocent passage',not:'Non-innocent passage',disputed:'Disputed'};
+function updScore(){const s=$('#score');if(s)s.textContent=score.n?`Score: ${score.ok} / ${score.n} correct`:'You can answer during or after playback.'}
+function reveal(a){
+  const s=curSc;if(!answered){answered=true;score.n++;if(a===s.v)score.ok++;updScore()}
+  const body=`<span class="verdict v-${s.v}">${VT[s.v]}</span>${a===s.v?'  Correct':'  Think again'}<div class="art">${s.art}</div><p>${s.ex}</p><p><b>Coastal State response:</b>${s.re}</p>`;
+  $('#result').innerHTML=`<div class="card">${body}</div>`;
+  const o=$('#ansRes');o.innerHTML=`<button class="x" aria-label="Close">×</button>${body}`;o.hidden=false;o.scrollTop=0;o.querySelector('.x').onclick=()=>o.hidden=true;
+  document.querySelectorAll('.ans3 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
+}
+function play(){
+  const P=roots.passage,fx=P.userData.fx;fx.clear();if(ship)P.remove(ship);
+  ship=makeShip(curSc.ship);P.add(ship);answered=false;const r=$('#result');if(r)r.innerHTML='';
+  $('#ansRes').hidden=true;document.querySelectorAll('.ans3 button').forEach(b=>b.setAttribute('aria-pressed','false'));$('#scSel').value=SC.indexOf(curSc);
+  sim={t:0,ev:0,started:false,done:false};placeShip(0);
+}
+function placeShip(t){const p=CURVE.getPointAt(Math.min(t,1)),d=CURVE.getTangentAt(Math.min(t,1));ship.position.copy(p);ship.rotation.y=Math.atan2(-d.z,d.x)}
+const tmpV=new THREE.Vector3();
+function stepSim(dt){
+  if(!sim||sim.done||active!=='passage')return;
+  const id=curSc.id,fx=roots.passage.userData.fx,stop=STOP.has(id);
+  if(sim.t<.5||!stop||sim.ev>=5)sim.t+=dt/16;
+  if(sim.t>=.5&&!sim.started){sim.started=true;if(ELAB[id])fx.add(at(label(ELAB[id],.55,'#2a0d04','rgba(255,122,89,0.95)'),ship.position.x,2.4,ship.position.z));
+    if(id==='rescue')fx.add(at(box(-.2,.2,0,.15,-.2,.2,mat(0xff8c1a)),ship.position.x+.6,.05,ship.position.z+1));
+    if(id==='net'){const n=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.4,8,5),mat(0xffffff,.6,{wireframe:true,side:THREE.DoubleSide}));n.rotation.x=-Math.PI/2;n.position.set(ship.position.x+.4,.05,ship.position.z-1.6);n.scale.set(.01,.01,.01);n.userData.grow=1;fx.add(n)}
+    if(id==='unload'){const b=box(-.25,.25,0,.25,-.15,.15,mat(0xe9c98b));b.position.copy(ship.position);b.userData.go=new THREE.Vector3(-10.5,0,ship.position.z);fx.add(b)}
+    if(id==='aircraft'){const a=new THREE.Group();a.add(box(-.3,.3,0,.08,-.05,.05,mat(0xdfe5e8)),box(-.05,.1,0,.04,-.4,.4,mat(0xdfe5e8)));a.position.copy(ship.position);a.position.y=.6;a.userData.fly=0;fx.add(a)}}
+  if(sim.started&&stop&&sim.ev<5){sim.ev+=dt;const e=sim.ev,c=ship.position;
+    if(id==='loiter'){const p=CURVE.getPointAt(.5);ship.position.set(p.x+Math.sin(e*1.3)*1.4,0,p.z+Math.cos(e*1.3)*1.4-1.4);ship.rotation.y=-e*1.3+Math.PI}
+    if(id==='sonar'||id==='spy'){if(Math.floor(e*1.5)!==Math.floor((e-dt)*1.5)){const rg=flat(new THREE.RingGeometry(.9,1,40),mat(id==='spy'?0xff7a59:0x7ff0ff,.8,{side:THREE.DoubleSide}),id==='spy'?1.3:-.55);rg.position.x=c.x;rg.position.z=c.z;rg.userData.pulse=0;fx.add(rg)}}
+    if(id==='guns'&&Math.floor(e*2)!==Math.floor((e-dt)*2)){const sp=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),mat(0xffd27a,1,{emissive:0xff9a3c}));sp.position.set(c.x+.8,.6,c.z);sp.userData.shot={v:new THREE.Vector3(3.2,4,(Math.random()-.5)*2)};fx.add(sp)}}
+  if(id==='submerge'){const k=THREE.MathUtils.clamp((sim.t-.25)*6,0,1)*THREE.MathUtils.clamp((.85-sim.t)*6,0,1);ship.position.y=-.75*k}
+  if(id==='oil'&&sim.t>.42&&sim.t<.75&&Math.random()<.25){const d=flat(new THREE.CircleGeometry(.5+Math.random()*.4,20),mat(0x111111,.75),.03);d.position.x=ship.position.x;d.position.z=ship.position.z;fx.add(d);if(!sim.started){sim.started=true;fx.add(at(label(ELAB.oil,.55,'#2a0d04','rgba(255,122,89,0.95)'),ship.position.x,2.4,ship.position.z))}}
+  if(id!=='loiter'||sim.ev>=5||sim.t<.5){const y=ship.position.y;placeShip(sim.t);ship.position.y=y}
+  fx.children.forEach(o=>{const u=o.userData;
+    if(u.grow&&o.scale.x<1){o.scale.addScalar(dt*.4)}
+    if(u.pulse!==undefined){u.pulse+=dt;o.scale.setScalar(1+u.pulse*2.2);o.material.opacity=Math.max(0,.8-u.pulse*.4)}
+    if(u.go){o.position.lerp(u.go,dt*.35)}
+    if(u.fly!==undefined){u.fly+=dt;o.position.set(ship.position.x+Math.cos(u.fly)*2.5,.6+Math.min(u.fly,1.5)*1.5,ship.position.z+Math.sin(u.fly)*2.5);o.rotation.y=-u.fly-Math.PI/2}
+    if(u.shot){u.shot.v.y-=9.8*dt*.6;o.position.addScaledVector(u.shot.v,dt);if(o.position.y<0){o.position.y=0;u.shot.v.set(0,0,0);o.scale.setScalar(2.2);o.material.color.set(0xffffff)}}});
+  if(sim.t>=1){sim.done=true}
+}
+
+/* ---------- picking ---------- */
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+  const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
+  const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+  const hit=ray.intersectObject(roots[active],true).find(h=>h.object.userData.key&&vis(h.object));
+  if(!hit)return;const k=hit.object.userData.key;
+  if(active==='zones')pick(k);
+  if(active==='islands'&&k.startsWith('f_')){feature=k.slice(2);applyFeature()}
+});
+function pick(k){
+  showInfo(cardBody(k));
+  if(selected)selected.forEach(m=>m.material.emissive.setHex(0));
+  selected=[];roots.zones.traverse(n=>{if(n.isMesh&&n.userData.key===k){n.material.emissive.setHex(0x553322);selected.push(n)}});
+}
+
+/* ---------- routing ---------- */
+const PANELS={zones:panelZones,islands:panelIslands,passage:panelPassage};
+function route(){const h=location.hash.slice(1);active=PANELS[h]?h:'zones';
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.m===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  Object.entries(roots).forEach(([k,r])=>r.visible=k===active);setView(roots[active]);selected=null;PANELS[active]();
+  const ps=active==='passage';$('#scBar').hidden=!ps;$('#ansBar').hidden=!ps;['zones','islands','passage'].forEach(m=>stage.classList.toggle('stage-'+m,m===active));
+  $('#hint').textContent=active==='passage'?'Drag to rotate · Zoom to watch the ship':'Drag to rotate · Pinch or scroll to zoom · Tap a zone for details';
+}
+document.querySelectorAll('#zBar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#zBar button').forEach(x=>x.setAttribute('aria-pressed',x===b));const L=roots.zones.userData.layers,l=b.dataset.l;L.air.visible=l==='all'||l==='air';L.water.visible=l==='all'||l==='water';L.bed.visible=l==='all'||l==='bed'});
+$('#featSeg').innerHTML=Object.entries(FEAT).map(([k,f])=>`<button data-f="${k}">${f.name}</button>`).join('');
+document.querySelectorAll('#featSeg button').forEach(b=>b.onclick=()=>{feature=b.dataset.f;applyFeature()});
+$('#tide').oninput=e=>{tide=+e.target.value;applyFeature()};
+$('#inTS').onchange=e=>{inTS=e.target.checked;applyFeature()};
+$('#scSel').innerHTML=SC.map((s,i)=>`<option value="${i}">${i+1}. ${s.name}</option>`).join('');
+const goSc=i=>{curSc=SC[(i+SC.length)%SC.length];play()};
+$('#scSel').onchange=e=>goSc(+e.target.value);
+$('#scPrev').onclick=()=>goSc(SC.indexOf(curSc)-1);$('#scNext').onclick=()=>goSc(SC.indexOf(curSc)+1);$('#scReplay').onclick=play;
+document.querySelectorAll('.ans3 button').forEach(b=>b.onclick=()=>reveal(b.dataset.a));
+addEventListener('hashchange',route);
+$('#resetView').onclick=()=>setView(roots[active]);
+
+/* ---------- export ---------- */
+async function exportRoot(k){
+  const r=roots[k],saved={p:r.position.clone(),s:r.scale.clone(),v:r.visible},lq=labels.map(l=>l.quaternion.clone());
+  labels.forEach(l=>l.quaternion.identity());r.position.set(0,0,0);r.scale.setScalar(k==='zones'?.022:.03);r.visible=true;
+  const hidden=[];r.traverse(o=>{if(!o.visible){o.visible=true;hidden.push(o)}});
+  // keep current module state: re-hide features that are not in use
+  if(k==='islands'){Object.entries(r.userData.F).forEach(([f,o])=>o.visible=f===feature);r.userData.ml.visible=feature==='lte'&&inTS}
+  r.updateMatrixWorld(true);const wrap=new THREE.Scene();const parent=r.parent;wrap.add(r);
+  try{
+    const glb=await new GLTFExporter().parseAsync(wrap,{binary:true,onlyVisible:true});
+    const usdz=await new USDZExporter().parse(wrap);
+    return {glb:new Uint8Array(glb),usdz};
+  }finally{parent.add(r);hidden.forEach(o=>{if(!(k==='islands'))o.visible=false});if(k==='islands')applyFeature();
+    r.position.copy(saved.p);r.scale.copy(saved.s);r.visible=saved.v;labels.forEach((l,i)=>l.quaternion.copy(lq[i]))}
+}
+const README=`Law of the Sea in Depth: AR Interactive Materials · Model Pack
+================================
+zones   = ① Legal status of maritime zones (layered 3D model)
+islands = ② Islands and rocks (currently selected feature)
+passage = ③ Innocent passage (territorial sea scene)
+
+iPhone / iPad: unzip, then tap the .usdz file in the Files app to open it in AR Quick Look and place it on a table.
+Android: open the .glb file in any AR viewer that supports glTF, or upload it to an AR platform.
+Models are about 50–70 cm wide in real size; pinch to resize in AR.
+`;
+async function buildZip(){const files={'README.txt':strToU8(README)};
+  for(const k of ['zones','islands','passage']){const {glb,usdz}=await exportRoot(k);files[`${k}.glb`]=glb;files[`${k}.usdz`]=usdz}
+  return zipSync(files,{level:6});}
+window.__buildZip=buildZip;
+
+/* ---------- WebXR AR ---------- */
+let hitSrc=null,reticle=null,placedRoot=null,xrSaved=null;
+async function startAR(){
+  try{
+    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:$('#xrui')}});
+    renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
+    $('#xrui').style.display='block';
+    const vs=await s.requestReferenceSpace('viewer');hitSrc=await s.requestHitTestSource({space:vs});
+    reticle=flat(new THREE.RingGeometry(.08,.1,32),new THREE.MeshBasicMaterial({color:0xff7a59}),0);reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
+    const r=roots[active];xrSaved={p:r.position.clone(),s:r.scale.clone()};r.visible=false;r.scale.setScalar(active==='zones'?.022:.03);placedRoot=r;
+    s.addEventListener('select',()=>{if(reticle.visible){r.position.setFromMatrixPosition(reticle.matrix);r.visible=true;$('#xrmsg').textContent='Placed. Tap again to move it.'}});
+    s.addEventListener('end',()=>{hitSrc=null;scene.remove(reticle);$('#xrui').style.display='none';r.position.copy(xrSaved.p);r.scale.copy(xrSaved.s);r.visible=true;setView(r)});
+  }catch(e){$('#arStatus').textContent='Cannot start AR: '+(e.message||e)}
+}
+$('#arBtn').onclick=startAR;$('#xrExit').onclick=()=>renderer.xr.getSession()?.end();
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock(),cq=new THREE.Quaternion();
+renderer.setAnimationLoop((time,frame)=>{
+  const dt=Math.min(clock.getDelta(),.05);
+  if(frame&&hitSrc){const hits=frame.getHitTestResults(hitSrc);if(hits.length){const pose=hits[0].getPose(renderer.xr.getReferenceSpace());reticle.visible=true;reticle.matrix.fromArray(pose.transform.matrix)}else reticle.visible=false}
+  if(roots.islands)Object.values(roots.islands.userData.R).forEach(o=>{const t=o.userData.target??.001;const s=o.scale.x+(t-o.scale.x)*Math.min(1,dt*3.5);o.scale.set(s,1,s);o.visible=s>.01});
+  stepSim(dt);
+  const cam=renderer.xr.isPresenting?renderer.xr.getCamera():camera;cam.getWorldQuaternion(cq);
+  labels.forEach(l=>{if(l.parent){l.parent.getWorldQuaternion(l.quaternion).invert().multiply(cq)}});
+  if(!renderer.xr.isPresenting)controls.update();
+  renderer.render(scene,camera);
+});
+
+/* ---------- boot ---------- */
+LS=1.7;const z=buildZones();LS=1.25;const i=buildIslands();LS=1.5;const pa=buildPassage();LS=1.6;roots={zones:z,islands:i,passage:pa};
+Object.values(roots).forEach(r=>scene.add(r));
+resize();route();
+document.fonts.load(`700 64px ${FONT}`,'Law of the Sea baseline airspace').then(()=>document.fonts.ready).then(()=>labels.forEach(drawLabel)).catch(()=>{});
+(async()=>{
+  let ar=false;try{ar=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar'))}catch(e){}
+  $('#arBtn').hidden=!ar;
+  let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+  const st=$('#arStatus');
+  if(dl){$('#dlBtn').hidden=false;$('#dlBtn').onclick=async()=>{st.textContent='Generating GLB/USDZ models…';try{const z=await buildZip();await dl.save({filename:'law-of-the-sea-AR-models-EN.zip',data:z});st.textContent='Downloaded. On iPhone, unzip and tap the .usdz file to place it in AR.'}catch(e){st.textContent=e.code==='declined'?'Download cancelled.':'Download failed: '+(e.message||e.code||e)}}}
+  const al=$('#arLink');if(!dl){al.style.display='flex';al.href='ar.html#'+active;addEventListener('hashchange',()=>al.href='ar.html#'+active)}
+  st.textContent=ar?'This device supports web AR: you can place the model on a table directly.':dl?'This browser cannot open AR directly: download the model pack and open it on your phone.':'On iPhone, or if there is no AR button, use the mobile AR view.';
+})();
+}
+</script>
+</body>
+</html>
